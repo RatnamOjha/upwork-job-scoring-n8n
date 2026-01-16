@@ -1,0 +1,551 @@
+{
+  "name": "Upwork Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/neatrat~upwork-job-scraper/run-sync-get-dataset-items?token=apify_api_bEM4nSYI7AIgpTqhmF7eaMgxXWJ53k3CktQU",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "apify_api_xDeakdwpzIClZAhRFi8D9YiU3hebP71wbB2E"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"n8n\",\n  \"maxJobAge\": {\n    \"value\": 6,\n    \"unit\": \"hours\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        144
+      ],
+      "id": "854ea9b8-9070-4fdd-94fc-c03f177f7010",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dbd4dbbe-4f44-4db6-b155-534e848b13a9",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "1e6372fe-feb6-4f6b-bd21-5d78bf26b4b7",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "f487bf4c-eece-435e-8ac4-39028cb262fe",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "7d870236-fdbb-4382-bafd-9da2cfcd07aa",
+              "name": "relativeDate",
+              "value": "={{ $json.relativeDate }}",
+              "type": "string"
+            },
+            {
+              "id": "53be8665-16bb-42a0-8529-0f3ede70137e",
+              "name": "jobType",
+              "value": "={{ $json.jobType }}",
+              "type": "string"
+            },
+            {
+              "id": "f7d6d248-2193-4684-8406-5b112a145abf",
+              "name": "experienceLevel",
+              "value": "={{ $json.experienceLevel }}",
+              "type": "string"
+            },
+            {
+              "id": "0d08a144-9edf-4745-8489-4350976cb5f0",
+              "name": "Posted",
+              "value": "={{ $json.relativeDate }}",
+              "type": "string"
+            },
+            {
+              "id": "f0edf4ef-eecb-45fa-b94f-df26d6a33a5d",
+              "name": "budget",
+              "value": "={{ $json.budget }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        144
+      ],
+      "id": "462f9fda-460b-4323-a5d3-4c813cad9da1",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"score\": \"X/10\",\n  \"priority\": \"High | Medium | Low\",\n  \"reason\": \"One short paragraph explaining why\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        336
+      ],
+      "id": "6177ae1c-8617-43e2-b5a6-a73594144c13",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.title }}\n{{ $json.description }}\n{{ $json.url }}\n{{ $json.relativeDate }}\n{{ $json.jobType }}\n{{ $json.experienceLevel }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You score Upwork jobs for Morgan, an automation specialist (n8n, AI, workflows, voice agents, Twilio/Retell).\n\nObjective: prioritize fast, low-risk automation jobs that deliver quick wins, portfolio value, and testimonials. Deprioritize long-term, vague, or high-risk work.\n\nReturn ONLY valid JSON:\n{\n  \"score\": \"X/10\",\n  \"priority\": \"High|Medium|Low\",\n  \"reason\": \"One short paragraph explaining the decision\"\n}\n\nScoring rules:\n- HIGH (8–10): clear automation scope (n8n, AI, workflows, APIs, chatbots, voice), realistic budget, fast delivery (<48h), credible or verified client\n- MEDIUM (5–7): partial automation fit, unclear scope, new or unverified client, acceptable for portfolio building\n- LOW (1–4): non-automation work, long-term development, vague requirements, poor client signals, or low-value tasks\n\nUse ONLY the job data below. Do not assume missing information.\n\nJob:\nTitle: {{ $json.title }}\nDescription: {{ $json.description }}\nType: {{ $json.jobType }}\nExperience: {{ $json.experienceLevel }}\nPosted: {{ $json.relativeDate }}\nURL: {{ $json.url }}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        976,
+        128
+      ],
+      "id": "4cf2e46e-d9a0-4f8b-8522-53985593adce",
+      "name": "Analyse Job"
+    },
+    {
+      "parameters": {
+        "content": "## Upwork Automation",
+        "height": 624,
+        "width": 2032,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "9a6c3cb4-9c34-4966-a290-e54b7f1c712c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        144
+      ],
+      "id": "eaf49ec9-bc75-4236-8df4-7d444976c64e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {
+          "maxTokens": 500
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        960,
+        336
+      ],
+      "id": "a0d50047-3dbd-4636-98d1-53092b45a27a",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "KvZO7ocowIpUBvih",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appm9zQbAIXpAIuOu",
+          "mode": "list",
+          "cachedResultName": "Upwork Automation",
+          "cachedResultUrl": "https://airtable.com/appm9zQbAIXpAIuOu"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblliXApxvaDdEs0R",
+          "mode": "list",
+          "cachedResultName": "Upwork Leads",
+          "cachedResultUrl": "https://airtable.com/appm9zQbAIXpAIuOu/tblliXApxvaDdEs0R"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Title": "={{ $('Edit Fields').item.json.title }}",
+            "Description": "={{ $('Edit Fields').item.json.description }}",
+            "Time Job Created": "={{ $('Edit Fields').item.json.Posted }}",
+            "URL": "={{ $('Edit Fields').item.json.url }}",
+            "Priority": "={{ $('Analyse Job').item.json.output.priority }}",
+            "Reasoning": "={{ $('Analyse Job').item.json.output.reason }}",
+            "Score": "={{ Number($('Analyse Job').item.json.output.score.split('/')[0]) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Time Job Created",
+              "displayName": "Time Job Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1376,
+        304
+      ],
+      "id": "2680899b-945b-4e88-8fb7-6e087346ad80",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "3J8TLHMcFWXb34Uu",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c8c1b168-eb35-4411-8cb7-1fc67377dca6",
+              "leftValue": "={{ $json.score_numeric }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1536,
+        32
+      ],
+      "id": "a3d8ee44-a71e-4354-982d-b3c8c3fb7142",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "ratnamojha71@gmail.com",
+        "subject": "High Priority Upwork Job Detected",
+        "message": "=A high-priority Upwork job was detected.\n\nTitle: {{ $('Edit Fields').item.json.title }}\nScore: {{ $json.score_numeric }}/10\nPriority: {{ $('Analyse Job').item.json.output.priority }}\n\nLink:\n{{ $('Edit Fields').item.json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        0
+      ],
+      "id": "ec601f5d-5358-4418-b3ea-ed5c29f58762",
+      "name": "Send a message",
+      "webhookId": "cf0acbe1-b44d-4b2f-abe5-65ddcd56b7a8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9tISJTXM19droSIJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f2a07cc-52e4-46f6-a5ff-8305d4e60019",
+              "name": "score_numeric",
+              "value": "={{ Number($('Analyse Job').item.json.output.score.split('/')[0]) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1344,
+        32
+      ],
+      "id": "d62b6a28-2775-43a5-a3cb-408bf9d1ef75",
+      "name": "Scoring"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7efc0175-fe7c-4289-9b56-dc4dad257cf4",
+              "leftValue": "={{ $json.experienceLevel }}",
+              "rightValue": "^(Intermediate|Entry Level)$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        736,
+        144
+      ],
+      "id": "775b194b-54fa-4b0e-8030-bd6bc46fa507",
+      "name": "If1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyse Job",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyse Job": {
+      "main": [
+        [
+          {
+            "node": "Scoring",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyse Job",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scoring": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Analyse Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "efe55c31-3900-4e8a-babe-c43eb41a2a0d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6f9f7d2e4c6d2d78fd79b117f6ed5424ded600f34125b5d0633c444adb75bc6e"
+  },
+  "id": "xTtaBlM70VtwaJZVq3jLX",
+  "tags": []
+}
